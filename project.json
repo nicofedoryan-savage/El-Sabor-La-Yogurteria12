@@ -1,0 +1,44 @@
+# Ridisegno della fascia scorrevole — palette rivista
+
+Sostituisco l'attuale marquee di recensioni sbiadite con una **fascia editoriale cinetica** con parole-manifesto del brand (no recensioni) e una nuova palette più decisa.
+
+## Nuova palette (diversa dal resto della pagina)
+
+- **Sfondo fascia**: `bg-primary` (espresso caldo) — inverte lo schermo, la sezione stacca visivamente dal resto avorio.
+- **Parole grandi**: `text-background` (avorio) in `font-display italic` — massimo contrasto, effetto insegna.
+- **Puntini separatori**: alternano `bg-pistachio` e terracotta (`bg-amber-500`/accent) — accenti caldi sul fondo scuro.
+- **Riga metadata centrale**: banda più chiara `bg-background` con testo `text-primary`, chip mono maiuscoli separati da pallini `bg-pistachio` — inverte a sua volta la banda scura.
+- Nessun altro colore introdotto: uso solo token già presenti in `src/styles.css` (`--primary`, `--background`, `--pistachio`, `--accent`).
+
+## Contenuto (parole, non recensioni)
+
+- Righe grandi (top e bottom): `Yogurt` · `Gelato` · `Crêpes` · `Pistacchio` · `Mantecato` · `Artigianale` · `Cremoso` · `Frozen`
+- Riga metadata centrale (chip mono): `DAL 1999` · `CADORAGO — CO` · `LATTE LOCALE` · `FRUTTA FRESCA` · `MANTECATO OGNI MATTINA` · `ZERO SCORCIATOIE` · `SENZA LATTOSIO` · `BRONTE DOP`
+
+## Struttura
+
+```
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+ YOGURT · GELATO · CRÊPES · PISTACCHIO →   (avorio su espresso)
+──────────────────────────────────────
+ ← [DAL 1999] [CADORAGO — CO] [LATTE LOCALE]   (banda avorio, chip mono)
+──────────────────────────────────────
+  MANTECATO · ARTIGIANALE · CREMOSO →   (avorio su espresso)
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+```
+
+- Riga 1 e 3: scorrimento verso sinistra, velocità leggermente diverse per profondità.
+- Riga 2: scorrimento verso destra (contro-rotante).
+- Pausa su hover.
+
+## Dettagli tecnici
+
+- File toccati:
+  - `src/routes/index.tsx` — sostituisco la sezione `Review Marquee` (righe ~139–156). Sostituisco `marqueeQuotes` con `marqueeWordsTop`, `marqueeWordsBottom`, `marqueeMeta`.
+  - `src/styles.css` — aggiungo `@keyframes marquee-reverse` e utility `@utility animate-marquee-reverse` (l'attuale `animate-marquee` esiste già). Nessun nuovo token colore.
+- Nessun pacchetto nuovo, nessuna modifica ad altre sezioni. Le recensioni vere restano nelle card più sotto.
+
+## Fuori scope
+
+- Nessun ridisegno di altre sezioni.
+- Nessun contenuto "recensioni" / stelle / nomi cliente nella fascia.
